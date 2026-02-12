@@ -1,0 +1,128 @@
+<Window x:Class="DesktopMascot.Views.ChatWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Assistant Chat"
+        Width="380" Height="520"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="CanResizeWithGrip"
+        ShowInTaskbar="False"
+        Topmost="True">
+
+    <Border CornerRadius="16" Background="#F0F0F5" BorderBrush="#C0C0D0" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.3" Color="#333355"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <Border Grid.Row="0" CornerRadius="16,16,0,0" Background="#6C5CE7"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <TextBlock x:Name="TitleText" Text="Assistant"
+                               Foreground="White" FontSize="16" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Margin="16,0,0,0"/>
+                    <Button x:Name="BtnClose" Content="X"
+                            HorizontalAlignment="Right" VerticalAlignment="Center"
+                            Margin="0,0,12,0" Width="28" Height="28"
+                            Click="BtnClose_Click"
+                            Background="Transparent" Foreground="White"
+                            BorderThickness="0" FontWeight="Bold" FontSize="14"
+                            Cursor="Hand">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    CornerRadius="14">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter Property="Background" Value="#E74C3C"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Chat Messages Area -->
+            <ScrollViewer Grid.Row="1" x:Name="ChatScroll"
+                          VerticalScrollBarVisibility="Auto" Margin="8">
+                <StackPanel x:Name="ChatMessages" Margin="4">
+                    <!-- Welcome message (set dynamically in code-behind) -->
+                    <Border Background="#E8E6F0" CornerRadius="12" Padding="12,8"
+                            Margin="0,4" HorizontalAlignment="Left" MaxWidth="280">
+                        <TextBlock x:Name="WelcomeText"
+                                   Text="Loading..."
+                                   TextWrapping="Wrap" FontSize="13" Foreground="#333"/>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Input Area -->
+            <Border Grid.Row="2" Background="#E8E6F0" CornerRadius="0,0,16,16" Padding="8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="TxtInput" Grid.Column="0"
+                             FontSize="13" Padding="12,8"
+                             Background="White" BorderThickness="1"
+                             BorderBrush="#C0C0D0"
+                             KeyDown="TxtInput_KeyDown"
+                             VerticalContentAlignment="Center">
+                        <TextBox.Resources>
+                            <Style TargetType="{x:Type Border}">
+                                <Setter Property="CornerRadius" Value="20"/>
+                            </Style>
+                        </TextBox.Resources>
+                    </TextBox>
+
+                    <Button Grid.Column="1" x:Name="BtnSend" Content="Send"
+                            Margin="8,0,0,0" Padding="16,8"
+                            Click="BtnSend_Click"
+                            FontSize="13" FontWeight="SemiBold"
+                            Foreground="White" Cursor="Hand">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="border" Background="#6C5CE7"
+                                                    CornerRadius="20" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="Background" Value="#5A4BD1"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
